@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel do Usuário - ComCurso</title>
+    <link rel="stylesheet" href="/painel usuario/assets-painel-usuario/painel-usuario.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+</head>
+
+<body>
+    <div class="container">
+      <div class="nav" id="navbar">
+        <nav class="nav__container">
+          <div class="nav__header">
+            <a href="/usuario/painel usuario/painel-usuario.html" class="nav__logo">
+              <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+            </a>
+            
+            <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+              <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </button>
+          </div>
+
+          <div class="nav__content">
+            <div class="nav__list">
+              <div class="nav__items">
+                <a href="/painel usuario/perfil/perfil.html" class="nav__link active">
+                  <i class="bx bx-user nav__icon"></i>
+                  <span class="nav__name">Perfil</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <h3 class="nav__subtitle">Menu</h3>
+
+                <a href="/painel usuario/painel questões/questoes.html" class="nav__link">
+                  <i class="bx bx-compass nav__icon"></i>
+                  <span class="nav__name">Questões</span>
+                </a>
+
+                <a href="/painel usuario/estatisticas/estatisticas.html" class="nav__link">
+                  <i class="bx ri-line-chart-line nav__icon"></i>
+                  <span class="nav__name">Estatísticas</span>
+                </a>
+
+                <a href="/painel usuario/simulado/simulado.html" class="nav__link">
+                  <i class="ri-calendar-todo-line nav__icon"></i>
+                  <span class="nav__name">Simulado</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <a href="/homepage/index.html" class="nav__link nav__logout">
+                  <i class="bx bx-log-out nav__icon"></i>
+                  <span class="nav__name">Sair</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="nav-overlay" id="nav-overlay"></div>
+
+      <main class="main-content">
+        <section class="carousel-section">
+          <div class="carousel-container">
+            <div class="carousel-slide slide1 active">
+              <div class="slide-content">
+                <h2 class="slide-title">Bem-vindo ao ComCurso!</h2>
+                <p class="slide-description">
+                  Sua jornada de aprendizado começa aqui. Explore questões,
+                  conquiste emblemas e acompanhe seu progresso.
+                </p>
+              </div>
+            </div>
+
+            <div class="carousel-slide slide2">
+              <div class="slide-content">
+                <h2 class="slide-title">Alcance Seus Objetivos</h2>
+                <p class="slide-description">
+                  Com nosso sistema de estatísticas detalhadas, você pode
+                  acompanhar seu desempenho e identificar áreas de melhoria.
+                </p>
+              </div>
+            </div>
+
+            <div class="carousel-slide slide3">
+              <div class="slide-content">
+                <h2 class="slide-title">Conquiste Emblemas</h2>
+                <p class="slide-description">
+                  Complete desafios, resolva questões e ganhe emblemas únicos
+                  que demonstram seu conhecimento e dedicação.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-nav">
+            <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+            <div class="carousel-dot" onclick="goToSlide(1)"></div>
+            <div class="carousel-dot" onclick="goToSlide(2)"></div>
+          </div>
+        </section>
+
+        <section class="bottom-section">
+          <div class="stats-box">
+            <div class="stats-header">
+              <h2 class="stats-title">Suas Estatísticas</h2>
+              <span class="stats-period">Últimos 30 dias</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <a href="/usuario/painel usuario/estatisticas/estatisticas.html">
+                  <div class="stat-number" id="questoes-resolvidas">...</div>
+                  <div class="stat-label">Questões Resolvidas</div>
+                </a>
+              </div>
+
+              <div class="stat-card">
+                <a href="/usuario/painel usuario/estatisticas/estatisticas.html">
+                  <div class="stat-number" id="taxa-acerto">...</div>
+                  <div class="stat-label">Taxa de Acerto</div>
+                </a>
+              </div>
+
+              <div class="stat-card">
+                <a href="/usuario/painel usuario/estatisticas/estatisticas.html">
+                  <div class="stat-number" id="media-erros">...</div>
+                  <div class="stat-label">Média de Erros</div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card">
+            <div class="news-header">
+              <h2 class="news-title">Notícias ETEC</h2>
+            </div>
+
+            <div class="news-footer">
+              <a href="https://www.cps.sp.gov.br/noticias/" class="news-link" target="_blank">
+                <span>Ver todas as notícias</span>
+                <i class="bx bx-right-arrow-alt"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/painel usuario/assets-painel-usuario/painel-usuario.js"></script>
+
+</body>
+</html>

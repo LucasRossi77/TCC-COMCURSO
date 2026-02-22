@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>comCurso | Recuperação de Senha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f8fcff 0%, #f0f9ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 150, 209, 0.08);
+            overflow: hidden;
+            width: 900px;
+            max-width: 90vw;
+            height: 90vh;
+            display: flex;
+            animation: slideUp 0.8s ease-out;
+            border: 1px solid rgba(168, 234, 213, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-section {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border: 8px solid white;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 40px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .slide1 {
+            background: url('https://img.freepik.com/fotos-gratis/este-tipo-de-trabalho-e-um-puro-prazer-para-mim_329181-11280.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center;
+            background-size: cover;
+            border-radius: 20px;
+        }
+
+        .slide2 {
+            background: url('https://img.freepik.com/fotos-gratis/retrato-de-mulher-usando-smartphone-em-casa-com-pop-socket_23-2150168409.jpg') no-repeat center;
+            background-size: cover;
+            border-radius: 20px;
+        }
+
+        .slide3 {
+            background: url('https://media.istockphoto.com/id/521535582/pt/foto/estudar-pode-ser-divertida.jpg?s=170667a&w=0&k=20&c=MdGmie2V9s0N18exS_qDYg0-xn_N1U9a0qXl7ftgSvA=') no-repeat center;
+            background-size: cover;
+            border-radius: 20px;
+        }
+
+        .brand-logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .slide-content {
+            color: white;
+            z-index: 2;
+        }
+
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-subtitle {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .indicator.active {
+            background: white;
+            width: 24px;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .login-section {
+            flex: 1;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background: white;
+            color: #2c3e50;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Estilo do scrollbar invisível */
+        .login-section::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .login-section::-webkit-scrollbar-thumb {
+            background: transparent;
+        }
+
+        /* Para Firefox */
+        .login-section {
+            scrollbar-width: none;
+        }
+
+        /* Barra de Progresso */
+        .progress-container {
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .progress-bar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 25px;
+            right: 25px;
+            height: 2px;
+            background: #e2e8f0;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #0096d1 0%, #3ebdc6 100%);
+            transition: width 0.5s ease;
+            border-radius: 1px;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 2;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2e8f0;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-step.active {
+            background: linear-gradient(135deg, #0096d1 0%, #3ebdc6 100%);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0, 150, 209, 0.3);
+        }
+
+        .progress-step.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .progress-label {
+            width: 50px;
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .progress-label.active {
+            color: #0096d1;
+            font-weight: 600;
+        }
+
+        .login-header {
+            margin-bottom: 25px;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0096d1;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #0096d1, #3ebdc6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .login-subtitle a {
+            color: #0096d1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .login-subtitle a:hover {
+            color: #3ebdc6;
+        }
+
+        .recovery-info {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 20px;
+            color: #0369a1;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .recovery-info i {
+            color: #0096d1;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f8fafc;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3ebdc6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(62, 189, 198, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0096d1 0%, #3ebdc6 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 150, 209, 0.2);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 150, 209, 0.3);
+            background: linear-gradient(135deg, #0085bb 0%, #35a8b0 100%);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Estilos para as diferentes etapas */
+        .recovery-step {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .recovery-step.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container específico para nova senha com scroll */
+        #step3 {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        #step3::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        #step3::-webkit-scrollbar-thumb {
+            background: transparent;
+        }
+
+        /* Para Firefox */
+        #step3 {
+            scrollbar-width: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Código de verificação */
+        .code-inputs {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .code-input {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #3ebdc6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(62, 189, 198, 0.1);
+        }
+
+        .code-input.filled {
+            background: #f0f9ff;
+            border-color: #3ebdc6;
+        }
+
+        /* Timer de reenvio */
+        .resend-section {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        .resend-link {
+            color: #0096d1;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .resend-link:hover:not(.disabled) {
+            color: #3ebdc6;
+        }
+
+        .resend-link.disabled {
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Indicador de força da senha */
+        .password-strength {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak {
+            width: 33%;
+            background: #ef4444;
+        }
+
+        .strength-medium {
+            width: 66%;
+            background: #f59e0b;
+        }
+
+        .strength-strong {
+            width: 100%;
+            background: #10b981;
+        }
+
+        .password-requirements {
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .requirement {
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .requirement.met {
+            color: #10b981;
+        }
+
+        .requirement i {
+            font-size: 0.7rem;
+        }
+
+        /* Toggle password visibility */
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #64748b;
+        }
+
+        /* Success message */
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 400px;
+                height: auto;
+                width: 90%;
+            }
+
+            .image-section {
+                height: 300px;
+            }
+
+            .login-section {
+                padding: 30px 30px;
+                overflow-y: auto;
+            }
+
+            .login-section::-webkit-scrollbar {
+                width: 0px;
+                background: transparent;
+            }
+
+            .login-section::-webkit-scrollbar-thumb {
+                background: transparent;
+            }
+
+            .login-section {
+                scrollbar-width: none;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+
+            .carousel-indicators {
+                bottom: 20px;
+            }
+
+            .indicator {
+                width: 8px;
+                height: 8px;
+            }
+
+            .indicator.active {
+                width: 24px;
+            }
+
+            .code-input {
+                width: 50px;
+                height: 50px;
+            }
+
+            .progress-step {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .progress-labels {
+                font-size: 0.7rem;
+            }
+
+            .progress-label {
+                width: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="image-section">
+            <div class="carousel-container">
+                <div class="carousel-slide slide1 active">
+                    <div class="slide-content">
+                    </div>
+                </div>
+
+                <div class="carousel-slide slide2">
+                    <div class="slide-content">
+                    </div>
+                </div>
+
+                <div class="carousel-slide slide3">
+                    <div class="slide-content">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-indicators">
+                <div class="indicator active" onclick="goToSlide(0)"></div>
+                <div class="indicator" onclick="goToSlide(1)"></div>
+                <div class="indicator" onclick="goToSlide(2)"></div>
+            </div>
+        </div>
+
+        <div class="login-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-line">
+                        <div class="progress-line-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-step active" id="step-1">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="progress-step" id="step-2">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="progress-step" id="step-3">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+                <div class="progress-labels">
+                    <div class="progress-label active">Email</div>
+                    <div class="progress-label">Verificação</div>
+                    <div class="progress-label">Nova Senha</div>
+                </div>
+            </div>
+
+            <div id="step1" class="recovery-step active">
+                <div class="login-header">
+                    <h1 class="login-title">Recupere sua senha</h1>
+                    <p class="login-subtitle">Lembrou da senha? <a href="/login/login/login.html">Login</a></p>
+                </div>
+
+                <div class="recovery-info">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        Para redefinir sua senha, informe o email que você utilizou no momento do cadastro.
+                    </div>
+                </div>
+
+                <form id="emailForm">
+                    <div class="form-group">
+                        <input type="email" name="email" class="form-input" placeholder="Digite seu email" required>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+                        Enviar código
+                    </button>
+                </form>
+            </div>
+
+            <div id="step2" class="recovery-step">
+                <div class="login-header">
+                    <h1 class="login-title">Verificação</h1>
+                    <p class="login-subtitle">Digite o código de 4 dígitos enviado para <span
+                            id="emailDisplay"></span></p>
+                </div>
+
+                <div class="recovery-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        Um código de verificação foi enviado para seu email. Verifique sua caixa de entrada e spam.
+                    </div>
+                </div>
+
+                <form id="codeForm">
+                    <div class="code-inputs">
+                        <input type="text" class="code-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="code-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="code-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="code-input" maxlength="1" pattern="[0-9]" required>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-check" style="margin-right: 8px;"></i>
+                        Verificar código
+                    </button>
+
+                    <div class="resend-section">
+                        Não recebeu o código?
+                        <a href="#" class="resend-link disabled" id="resendLink">
+                            Reenviar <span id="timer">(60s)</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div id="step3" class="recovery-step">
+                <div class="login-header">
+                    <h1 class="login-title">Nova senha</h1>
+                    <p class="login-subtitle">Crie uma senha forte para sua conta</p>
+                </div>
+
+                <div class="recovery-info">
+                    <i class="fas fa-lock"></i>
+                    <div>
+                        Sua senha deve ter pelo menos 8 caracteres e incluir letras maiúsculas, minúsculas, números e
+                        símbolos.
+                    </div>
+                </div>
+
+                <form id="passwordForm">
+                    <div class="form-group" style="position: relative;">
+                        <input type="password" id="newPassword" name="password" class="form-input"
+                            placeholder="Digite sua nova senha" required minlength="8">
+                        <span class="password-toggle" onclick="togglePassword('newPassword')">
+                            <i class="far fa-eye"></i>
+                        </span>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="strengthBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="position: relative;">
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input"
+                            placeholder="Confirme sua nova senha" required minlength="8">
+                        <span class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="far fa-eye"></i>
+                        </span>
+                    </div>
+
+                    <div class="password-requirements">
+                        <div class="requirement" id="req-length">
+                            <i class="fas fa-circle"></i> Mínimo 8 caracteres
+                        </div>
+                        <div class="requirement" id="req-uppercase">
+                            <i class="fas fa-circle"></i> Uma letra maiúscula
+                        </div>
+                        <div class="requirement" id="req-lowercase">
+                            <i class="fas fa-circle"></i> Uma letra minúscula
+                        </div>
+                        <div class="requirement" id="req-number">
+                            <i class="fas fa-circle"></i> Um número
+                        </div>
+                        <div class="requirement" id="req-special">
+                            <i class="fas fa-circle"></i> Um caractere especial
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn" style="margin-top: 30px;">
+                        <i class="fas fa-save" style="margin-right: 8px;"></i>
+                        Salvar nova senha
+                    </button>
+                </form>
+            </div>
+
+            <div id="step4" class="recovery-step">
+                <div class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h1 class="login-title">Senha alterada!</h1>
+                    <p class="login-subtitle" style="margin-bottom: 30px;">
+                        Sua senha foi alterada com sucesso. Você já pode fazer login com sua nova senha.
+                    </p>
+                    <button onclick="window.location.href='/login/login/login.html'" class="login-btn">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+                        Ir para o Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/login/recuperar/recuperar-senha/assets-recuperar-senha/recuperar-senha.js"></script>
+</body>
+
+</html>

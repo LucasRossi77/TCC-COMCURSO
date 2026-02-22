@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estatísticas de Desempenho - ComCurso</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <link rel="stylesheet" href="./assets-estatisticas-desempenho/estatisticas-desempenho.css">
+  <script src="./assets-estatisticas-desempenho/estatisticas-desempenho.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/adm/painel adm/painel-adm.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+            <img src="/adm/painel adm/assets-painel-adm/img/Imagem_do_WhatsApp_de_2025-09-24_à_s__22.23.17_ccd9dc78-removebg-preview.png" alt="ComCurso Logo Urso" class="nav__logo-urso">
+          </a>
+          
+          <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="nav__content">
+          <div class="nav__list">
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Menu</h3>
+
+              <a href="/adm/painel adm/disciplinas-cadastradas/disciplinas-cadastradas.html" class="nav__link">
+                <i class="ri-customer-service-2-line nav__icon"></i>
+                <span class="nav__name">Disciplina</span>
+              </a>
+
+              <a href="/adm/painel adm/gerenciar-questoes/gerenciar-questoes.html" class="nav__link">
+                <i class="ri-question-answer-line nav__icon"></i>
+                <span class="nav__name">Questão</span>
+              </a>
+
+              <a href="/adm/painel adm/estatisticas-desempenho/estatisticas-desempenho.html" class="nav__link active">
+                <i class="ri-line-chart-line nav__icon"></i>
+                <span class="nav__name">Exibir estatísticas</span>
+              </a>
+
+              <a href="/adm/painel adm/materias/materias.html" class="nav__link">
+                <i class="ri-archive-line nav__icon"></i>
+                <span class="nav__name">Matéria</span>
+              </a>
+
+              <a href="/adm/painel adm/pesquisar-usuario/pesquisar-usuario.html" class="nav__link">
+                <i class="ri-search-line nav__icon"></i>
+                <span class="nav__name">Pesquisar Usuário</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <a href="/homepage/index.html" class="nav__link nav__logout">
+                <i class="bx bx-log-out nav__icon"></i>
+                <span class="nav__name">Sair</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+      <div class="page-header">
+        <a href="javascript:history.back()" class="back-btn">
+          <i class="ri-arrow-left-line"></i>
+          Voltar
+        </a>
+        <h1>Estatísticas de Desempenho</h1>
+        <p>Visualize e analise o desempenho dos usuários</p>
+      </div>
+
+      <div class="search-section">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <i class="ri-search-line search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Pesquisar usuário por nome..." oninput="pesquisarUsuario()">
+            <button class="clear-search" onclick="limparPesquisa()" id="clearBtn" style="display: none;">
+              <i class="ri-close-line"></i>
+            </button>
+          </div>
+          <button class="search-btn" onclick="executarPesquisa()">
+            <i class="ri-search-2-line"></i>
+            Pesquisar
+          </button>
+        </div>
+      </div>
+
+      <div class="users-container">
+        <div class="users-grid" id="usersGrid">
+          <!-- Cards dos usuários serão inseridos aqui pelo JavaScript -->
+        </div>
+      </div>
+
+      <!-- Modal de Estatísticas -->
+      <div id="modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2 id="modal-user-name">Estatísticas do Usuário</h2>
+            <p>Desempenho detalhado por matéria</p>
+          </div>
+          
+          <div id="modal-data-container" class="modal-body">
+            <div style="text-align: center; padding: 40px;">
+              <p>Aguardando clique para carregar detalhes...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estatísticas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+  <link rel="stylesheet" href="/painel usuario/estatisticas/assets-estatisticas/estatisticas.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/painel usuario/painel-usuario.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+          </a>
+          
+          <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="nav__content">
+          <div class="nav__list">
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Profile</h3>
+              <a href="/painel usuario/perfil/perfil.html" class="nav__link">
+                <i class="bx bx-user nav__icon"></i>
+                <span class="nav__name">Perfil</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Menu</h3>
+
+              <a href="/painel usuario/painel questões/questoes.html" class="nav__link">
+                <i class="bx bx-compass nav__icon"></i>
+                <span class="nav__name">Questões</span>
+              </a>
+
+              <a href="/painel usuario/estatisticas/estatisticas.html" class="nav__link active">
+                <i class="bx ri-line-chart-line nav__icon"></i>
+                <span class="nav__name">Estatísticas</span>
+              </a>
+
+              <a href="/painel usuario/simulado/simulado.html" class="nav__link">
+                <i class="ri-calendar-todo-line nav__icon"></i>
+                <span class="nav__name">Simulado</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <a href="/homepage/index.html" class="nav__link nav__logout">
+                <i class="bx bx-log-out nav__icon"></i>
+                <span class="nav__name">Sair</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Estatísticas</h1>
+        <p class="dashboard-subtitle">Acompanhe seu desempenho e evolução nos estudos</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <h3 class="stat-title">Média de Acertos</h3>
+            <div class="stat-icon correct">
+              <i class="fas fa-check"></i>
+            </div>
+          </div>
+          <div class="stat-value">78.5%</div>
+          <p class="stat-description">+5.2% em relação ao mês anterior</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <h3 class="stat-title">Média de Erros</h3>
+            <div class="stat-icon incorrect">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+          <div class="stat-value">21.5%</div>
+          <p class="stat-description">-5.2% em relação ao mês anterior</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <h3 class="stat-title">Total de Questões</h3>
+            <div class="stat-icon subject">
+              <i class="fas fa-question-circle"></i>
+            </div>
+          </div>
+          <div class="stat-value">1,247</div>
+          <p class="stat-description">Questões respondidas este mês</p>
+        </div>
+      </div>
+
+      <!-- Evolution Chart -->
+      <div class="chart-container">
+        <div class="chart-header">
+          <h2 class="chart-title">Evolução de Desempenho</h2>
+          <div class="chart-period">
+            <button class="period-btn">7D</button>
+            <button class="period-btn active">30D</button>
+            <button class="period-btn">90D</button>
+          </div>
+        </div>
+        <div class="chart-canvas">
+          <div class="chart-bar" style="height: 60%; width: 40px;" data-value="65%"></div>
+          <div class="chart-bar" style="height: 70%; width: 40px;" data-value="72%"></div>
+          <div class="chart-bar" style="height: 55%; width: 40px;" data-value="58%"></div>
+          <div class="chart-bar" style="height: 80%; width: 40px;" data-value="81%"></div>
+          <div class="chart-bar" style="height: 75%; width: 40px;" data-value="76%"></div>
+          <div class="chart-bar" style="height: 85%; width: 40px;" data-value="85%"></div>
+          <div class="chart-bar" style="height: 90%; width: 40px;" data-value="89%"></div>
+        </div>
+        <div class="chart-labels">
+          <span>Sem 1</span>
+          <span>Sem 2</span>
+          <span>Sem 3</span>
+          <span>Sem 4</span>
+          <span>Sem 5</span>
+          <span>Sem 6</span>
+          <span>Sem 7</span>
+        </div>
+      </div>
+
+      <!-- Subject Performance -->
+      <div class="chart-container">
+        <div class="chart-header">
+          <h2 class="chart-title">Desempenho por Disciplina</h2>
+        </div>
+        <div class="subject-grid">
+          <div class="subject-card">
+            <div class="subject-name">Matemática</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 85%"></div>
+            </div>
+            <div class="subject-stats">
+              <span class="subject-percentage">85%</span>
+              <span class="subject-questions">245 questões</span>
+            </div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-name">Português</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 78%"></div>
+            </div>
+            <div class="subject-stats">
+              <span class="subject-percentage">78%</span>
+              <span class="subject-questions">198 questões</span>
+            </div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-name">História</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 72%"></div>
+            </div>
+            <div class="subject-stats">
+              <span class="subject-percentage">72%</span>
+              <span class="subject-questions">156 questões</span>
+            </div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-name">Geografia</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 69%"></div>
+            </div>
+            <div class="subject-stats">
+              <span class="subject-percentage">69%</span>
+              <span class="subject-questions">134 questões</span>
+            </div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-name">Ciências</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 81%"></div>
+            </div>
+            <div class="subject-stats">
+              <span class="subject-percentage">81%</span>
+              <span class="subject-questions">167 questões</span>
+            </div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-name">Inglês</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 74%"></div>
+            </div>
+            <div class="subject-stats">
+              <span class="subject-percentage">74%</span>
+              <span class="subject-questions">112 questões</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <script src="/painel usuario/estatisticas/assets-estatisticas/estatisticas.js"></script>
+
+  </body>
+  </html>

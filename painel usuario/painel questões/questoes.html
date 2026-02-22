@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Questões</title>
+
+    <link rel="stylesheet" href="/painel usuario/painel questões/assets-questoes/questoes.css" />
+    <!-- External Fonts and Icons -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="nav" id="navbar">
+        <nav class="nav__container">
+          <!-- Mobile Header -->
+          <div class="nav__header">
+            <a href="/painel usuario/painel-usuario.html" class="nav__logo">
+              <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+            </a>
+            
+            <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+              <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Menu Content -->
+          <div class="nav__content">
+            <div class="nav__list">
+              <div class="nav__items">
+                <h3 class="nav__subtitle">Profile</h3>
+                <a href="/painel usuario/perfil/perfil.html" class="nav__link">
+                  <i class="bx bx-user nav__icon"></i>
+                  <span class="nav__name">Perfil</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <h3 class="nav__subtitle">Menu</h3>
+
+                <a href="/painel usuario/painel questões/questoes.html" class="nav__link active">
+                  <i class="bx bx-compass nav__icon"></i>
+                  <span class="nav__name">Questões</span>
+                </a>
+
+                <a href="/painel usuario/estatisticas/estatisticas.html" class="nav__link">
+                  <i class="bx ri-line-chart-line nav__icon"></i>
+                  <span class="nav__name">Estatísticas</span>
+                </a>
+
+                <a href="/painel usuario/simulado/simulado.html" class="nav__link">
+                  <i class="ri-calendar-todo-line nav__icon"></i>
+                  <span class="nav__name">Simulado</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <a href="/homepage/index.html" class="nav__link nav__logout">
+                  <i class="bx bx-log-out nav__icon"></i>
+                  <span class="nav__name">Sair</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="nav-overlay"></div>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Search Bar -->
+        <div class="card">
+          <div class="search-bar">
+            <div class="dropdowns-row">
+              <div class="dropdown-container">
+                <select id="disciplina-select" class="dropdown-select">
+                  <option value="">Selecione uma Disciplina</option>
+                </select>
+              </div>
+
+              <div class="dropdown-container">
+                <select id="materia-select" class="dropdown-select" disabled>
+                  <option value="">Selecione uma Matéria</option>
+                </select>
+              </div>
+
+              <div class="dropdown-container">
+                <select id="ano-select" class="dropdown-select">
+                  <option value="">Selecione o Ano</option>
+                </select>
+              </div>
+            </div>
+
+           <button id="btn-pesquisar" class="botao-pesquisar">
+              <i class="bx bx-search"></i>
+              Pesquisar
+            </button>
+          </div>
+        </div>
+
+           <div id="questoes-container"></div>
+      </main>
+      </div>
+    <script src="/painel usuario/painel questões/assets-questoes/questoes.js"></script>
+  </body>
+</html>

@@ -1,0 +1,354 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f0faff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 150, 209, 0.15);
+  overflow: hidden;
+  width: 70%;
+  height: 550px;
+  display: flex;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.image-section {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 8px solid #ffffff;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 40px;
+  background-size: cover;
+  background-position: center;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.slide1 {
+  background: url('https://img.freepik.com/fotos-gratis/este-tipo-de-trabalho-e-um-puro-prazer-para-mim_329181-11280.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center;
+  background-size: cover;
+  border-radius: 20px;
+}
+
+.slide2 {
+  background: url('https://img.freepik.com/fotos-gratis/retrato-de-mulher-usando-smartphone-em-casa-com-pop-socket_23-2150168409.jpg') no-repeat center;
+  background-size: cover;
+  border-radius: 20px;
+}
+
+.slide3 {
+  background: url('https://media.istockphoto.com/id/521535582/pt/foto/estudar-pode-ser-divertida.jpg?s=170667a&w=0&k=20&c=MdGmie2V9s0N18exS_qDYg0-xn_N1U9a0qXl7ftgSvA=') no-repeat center;
+  background-size: cover;
+  border-radius: 20px;
+}
+
+.brand-logo {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.back-link {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover {
+  color: white;
+}
+
+.slide-content {
+  color: white;
+  z-index: 2;
+}
+
+.slide-title {
+  font-size: 2.2rem;
+  font-weight: 300;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.slide-subtitle {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  line-height: 1.2;
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: white;
+  width: 24px;
+}
+
+.login-section {
+  flex: 1;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+  color: #2c3e50;
+}
+
+.login-header {
+  margin-bottom: 40px;
+}
+
+.login-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.login-subtitle a {
+  color: #0096d1;
+  text-decoration: none;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #f8f9fa;
+  color: #2c3e50;
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: #6c757d;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0096d1;
+  box-shadow: 0 0 0 3px rgba(0, 150, 209, 0.1);
+  background: #ffffff;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #6c757d;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0096d1;
+}
+
+.checkbox-group a {
+  color: #0096d1;
+  text-decoration: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #0096d1 0%, #3ebdc6 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #007ab8 0%, #35a8b1 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(0, 150, 209, 0.3);
+}
+
+.divider {
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 20px 0;
+  position: relative;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e9ecef;
+  z-index: 1;
+}
+
+.divider span {
+  background: #ffffff;
+  padding: 0 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  background: #f8f9fa;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+  border-color: #3ebdc6;
+  background: #a8ead5;
+  color: #2c3e50;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    max-width: 400px;
+    height: auto;
+  }
+
+  .image-section {
+    height: 300px;
+    display: none;
+  }
+
+  .login-section {
+    padding: 40px 30px;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+  }
+}
+
+.esqueci-senha p {
+    color: #0096d1;
+    text-decoration: none;
+}

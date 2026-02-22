@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuário</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/painel usuario/perfil/assets-perfil/styles-usuario.css" />
+  <script src="/painel usuario/perfil/assets-perfil/script-usuario.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Navigation Sidebar -->
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/painel usuario/painel-usuario.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+          </a>
+          
+          <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="nav__content">
+          <div class="nav__list">
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Profile</h3>
+              <a href="/painel usuario/perfil/perfil.html" class="nav__link active">
+                <i class="bx bx-user nav__icon"></i>
+                <span class="nav__name">Perfil</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Menu</h3>
+
+              <a href="/painel usuario/painel questões/questoes.html" class="nav__link">
+                <i class="bx bx-compass nav__icon"></i>
+                <span class="nav__name">Questões</span>
+              </a>
+
+              <a href="/painel usuario/estatisticas/estatisticas.html" class="nav__link">
+                <i class="bx ri-line-chart-line nav__icon"></i>
+                <span class="nav__name">Estatísticas</span>
+              </a>
+
+              <a href="/painel usuario/simulado/simulado.html" class="nav__link">
+                <i class="ri-calendar-todo-line nav__icon"></i>
+                <span class="nav__name">Simulado</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <a href="/homepage/index.html" class="nav__link nav__logout">
+                <i class="bx bx-log-out nav__icon"></i>
+                <span class="nav__name">Sair</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <div class="profile-container">
+          <div class="profile-header">
+            <div class="profile-picture" onclick="abrirModalIcone()">
+              <div class="avatar-display" id="avatarDisplay">
+                <i class="fas fa-user" id="selectedIcon"></i>
+              </div>
+              <div class="camera-overlay">
+                <i class="fas fa-camera"></i>
+              </div>
+            </div>
+            <div>
+              <h2 class="profile-title">Perfil do Usuário</h2>
+              <p class="profile-subtitle">Gerencie suas informações pessoais</p>
+            </div>
+
+            <!-- card da etec-->
+            <div class="etec-card" onclick="window.open('https://www.cps.sp.gov.br/etec/', '_blank')">
+              <i class="fas fa-graduation-cap etec-icon"></i>
+              <div class="etec-title">ETEC</div>
+              <div class="etec-description">Conheça as Escolas Técnicas do Estado de São Paulo</div>
+            </div>
+          </div>
+
+          <form class="form-container">
+            <div class="form-group">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" name="nome" disabled>
+            </div>
+
+        
+
+            <div class="form-group">
+              <label for="email">Endereço de Email</label>
+              <input type="email" id="email" name="email" disabled>
+            </div>
+
+            <div class="form-group">
+              <label for="senha">Senha</label>
+              <input type="password" id="senha" name="senha" disabled>
+            </div>
+
+     <div class="button-container">
+    <button type="button" id="editBtn" class="btn btn-primary">
+        <i class="fas fa-edit"></i>
+        Editar Perfil
+    </button>
+
+    <div id="btnGroup" class="btn-group">
+        <button type="submit" id="saveBtn" class="btn btn-success">
+            <i class="fas fa-save"></i>
+            Salvar
+        </button>
+        <button type="button" id="cancelBtn" class="btn btn-secondary">
+            <i class="fas fa-times"></i>
+            Cancelar
+        </button>
+    </div>
+
+    <button type="button" id="returnBtn" onclick="window.history.back()" class="btn btn-dark">
+        <i class="fas fa-arrow-left"></i>
+        Voltar
+    </button>
+</div>
+
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Seleção de Ícone -->
+  <div id="iconModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Escolha seu Avatar</h3>
+        <button class="close" onclick="fecharModalIcone()">&times;</button>
+      </div>
+
+      <div class="icon-grid" id="iconGrid">
+        <div class="icon-option" onclick="selecionarIcone('fas fa-user')">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-user-tie')">
+          <i class="fas fa-user-tie"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-user-graduate')">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-user-ninja')">
+          <i class="fas fa-user-ninja"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-rocket')">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-star')">
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-crown')">
+          <i class="fas fa-crown"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-heart')">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-brain')">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-lightbulb')">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-trophy')">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <div class="icon-option" onclick="selecionarIcone('fas fa-gamepad')">
+          <i class="fas fa-gamepad"></i>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <button onclick="confirmarSelecaoIcone()" class="btn btn-primary" style="flex: 1;">
+          <i class="fas fa-check"></i>
+          Confirmar
+        </button>
+        <button onclick="fecharModalIcone()" class="btn btn-secondary" style="flex: 1;">
+          <i class="fas fa-times"></i>
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

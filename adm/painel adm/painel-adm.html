@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel do Administrador - ComCurso</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <link rel="stylesheet" href="/adm/painel adm/assets-painel-adm/painel-adm.css">
+  </head>
+
+  <body>
+     <div class="container">
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/adm/painel adm/painel-adm.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+            <img src="/adm/painel adm/assets-painel-adm/img/Imagem_do_WhatsApp_de_2025-09-24_à_s__22.23.17_ccd9dc78-removebg-preview.png" alt="ComCurso Logo Urso" class="nav__logo-urso">
+          </a>
+            
+            <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+              <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Menu Content -->
+          <div class="nav__content">
+            <div class="nav__list">
+              <div class="nav__items">
+                <h3 class="nav__subtitle">Menu</h3>
+
+                <a href="/adm/painel adm/disciplinas-cadastradas/disciplinas-cadastradas.html" class="nav__link">
+                  <i class="ri-customer-service-2-line nav__icon"></i>
+                  <span class="nav__name">Disciplina</span>
+                </a>
+
+                <a href="/adm/painel adm/gerenciar-questoes/gerenciar-questoes.html" class="nav__link">
+                  <i class="ri-question-answer-line nav__icon"></i>
+                  <span class="nav__name">Questão</span>
+                </a>
+
+                <a href="/adm/painel adm/estatisticas-desempenho/estatisticas-desempenho.html" class="nav__link">
+                  <i class="ri-line-chart-line nav__icon"></i>
+                  <span class="nav__name">Exibir estatísticas</span>
+                </a>
+
+                <a href="/adm/painel adm/materias/materias.html" class="nav__link">
+                  <i class="ri-archive-line nav__icon"></i>
+                  <span class="nav__name">Matéria</span>
+                </a>
+
+                <a href="/adm/painel adm/pesquisar-usuario/pesquisar-usuario.html" class="nav__link">
+                  <i class="ri-search-line nav__icon"></i>
+                  <span class="nav__name">Pesquisar Usuário</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <a href="/homepage/index.html" class="nav__link nav__logout">
+                  <i class="bx bx-log-out nav__icon"></i>
+                  <span class="nav__name">Sair</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="nav-overlay"></div>
+
+      <main class="main-content">
+        <!-- Header do Dashboard -->
+        <div class="dashboard-header">
+          <div class="header-content">
+            <div class="welcome-section">
+              <h1>Painel Administrativo</h1>
+              <p>Gerencie seu sistema educacional de forma eficiente</p>
+            </div>
+            <div class="time-info">
+              <div class="date" id="current-date"></div>
+              <div class="time" id="current-time"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-section">
+          <div class="search-container">
+            <button class="search-button" onclick="searchUser()">
+              <i class="ri-search-line"></i>
+              Pesquisar Usuário
+            </button>
+          </div>
+        </div>
+
+        <!-- Ações Principais -->
+        <div class="actions-grid">
+          <a
+            href="./disciplinas-cadastradas/disciplinas-cadastradas.html"
+            class="action-card"
+          >
+            <div class="action-header">
+              <div class="stat-icon blue">
+                <i class="ri-customer-service-2-line"></i>
+              </div>
+              <div class="action-title">Disciplina</div>
+            </div>
+            <div class="action-description">
+              Gerencie as disciplinas do sistema educacional. Adicione, edite ou
+              remova disciplinas conforme necessário.
+            </div>
+            <div class="action-footer">
+              <span class="action-status status-active">● Disponível</span>
+              <i class="ri-arrow-right-line action-arrow"></i>
+            </div>
+          </a>
+
+          <a
+            href="./gerenciar-questoes/gerenciar-questoes.html"
+            class="action-card"
+          >
+            <div class="action-header">
+              <div class="stat-icon orange">
+                <i class="ri-question-answer-line"></i>
+              </div>
+              <div class="action-title">Questão</div>
+            </div>
+            <div class="action-description">
+              Administre o banco de questões. Crie, edite e organize perguntas
+              para avaliações e exercícios.
+            </div>
+            <div class="action-footer">
+              <span class="action-status status-active">● Disponível</span>
+              <i class="ri-arrow-right-line action-arrow"></i>
+            </div>
+          </a>
+
+          <a
+            href="./estatisticas-desempenho/estatisticas-desempenho.html"
+            class="action-card"
+          >
+            <div class="action-header">
+              <div class="stat-icon purple">
+                <i class="ri-line-chart-line"></i>
+              </div>
+              <div class="action-title">Exibir Estatísticas</div>
+            </div>
+            <div class="action-description">
+              Visualize relatórios detalhados e métricas do sistema. Acompanhe o
+              desempenho e progresso dos usuários.
+            </div>
+            <div class="action-footer">
+              <span class="action-status status-active">● Disponível</span>
+              <i class="ri-arrow-right-line action-arrow"></i>
+            </div>
+          </a>
+
+          <a href="./materias/materias.html" class="action-card">
+            <div class="action-header">
+              <div class="stat-icon green">
+                <i class="ri-archive-line"></i>
+              </div>
+              <div class="action-title">Matéria</div>
+            </div>
+            <div class="action-description">
+              Organize e administre as matérias do sistema. Mantenha o conteúdo
+              estruturado e atualizado.
+            </div>
+            <div class="action-footer">
+              <span class="action-status status-active">● Disponível</span>
+              <i class="ri-arrow-right-line action-arrow"></i>
+            </div>
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <script src="/adm/painel adm/assets-painel-adm/painel-adm.js"></script>
+  </body>
+</html>

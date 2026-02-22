@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciar Questões Cadastradas</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+      integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="/adm/painel adm/gerenciar-questoes/assets-gerenciar-questoes/gerenciar-questoes.css">
+   
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Botão de menu móvel -->
+      <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+
+      <div class="nav" id="navbar">
+        <nav class="nav__container">
+          <div class="nav__header">
+            <a href="/adm/painel adm/painel-adm.html" class="nav__logo">
+              <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+            </a>
+          </div>
+
+          <div class="nav__content">
+            <div class="nav__list">
+              <div class="nav__items">
+                <h3 class="nav__subtitle">Menu</h3>
+                
+                <a href="/adm/painel adm/disciplinas-cadastradas/disciplinas-cadastradas.html" class="nav__link">
+                  <i class="ri-customer-service-2-line nav__icon"></i>
+                  <span class="nav__name">Disciplina</span>
+                </a>
+
+                <a href="/adm/painel adm/gerenciar-questoes/gerenciar-questoes.html" class="nav__link active">
+                  <i class="ri-question-answer-line nav__icon"></i>
+                  <span class="nav__name">Questão</span>
+                </a>
+
+                <a href="/adm/painel adm/estatisticas-desempenho/estatisticas-desempenho.html" class="nav__link">
+                  <i class="ri-line-chart-line nav__icon"></i>
+                  <span class="nav__name">Exibir estatísticas</span>
+                </a>
+
+                <a href="/adm/painel adm/materias/materias.html" class="nav__link">
+                  <i class="ri-archive-line nav__icon"></i>
+                  <span class="nav__name">Matéria</span>
+                </a>
+
+                <a href="/adm/painel adm/pesquisar-usuario/pesquisar-usuario.html" class="nav__link">
+                  <i class="ri-search-line nav__icon"></i>
+                  <span class="nav__name">Pesquisar Usuário</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <a href="/homepage/index.html" class="nav__link nav__logout">
+                  <i class="bx bx-log-out nav__icon"></i>
+                  <span class="nav__name">Sair</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Overlay para mobile -->
+      <div class="nav-overlay" id="nav-overlay"></div>
+
+      <!-- Conteúdo principal -->
+      <main class="main-content">
+        <div class="page-container">
+          <div class="page-header">
+            <h1 class="page-title">Gerenciar Questões</h1>
+            <p class="page-subtitle">
+              Pesquise, cadastre, edite e gerencie questões do sistema
+            </p>
+          </div>
+
+          <div class="actions-section">
+            <div class="search-container">
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Digite o código ou nome da questão..."
+                id="searchInput"
+              />
+              <button class="btn btn-primary search-btn" onclick="searchQuestions()">
+                <i class="ri-search-line"></i>
+                Pesquisar
+              </button>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button class="btn btn-success" onclick="openModal()">
+                <i class="ri-add-line"></i>
+                Nova Questão
+              </button>
+              <button class="btn btn-warning" onclick="gerarRelatorio()">
+                <i class="ri-file-text-line"></i>
+                Relatório
+              </button>
+            </div>
+          </div>
+
+          <div class="questions-list">
+            <div class="list-header">
+              <i class="ri-question-answer-line"></i>
+              Questões Encontradas
+            </div>
+
+            <div class="questions-container">
+              <div class="question-item">
+                <div class="question-info" onclick="viewQuestion('MAT101')">
+                  <div class="question-name">Questão de Matemática Básica</div>
+                  <div class="question-code">Código: MAT101</div>
+                  <div class="question-meta">2023 • Matemática • Resposta: A</div>
+                </div>
+                <div class="question-actions">
+                  <button class="btn btn-primary btn-sm" onclick="editQuestion('MAT101')">
+                    <i class="ri-edit-line"></i>
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteQuestion('MAT101')">
+                    <i class="ri-delete-bin-line"></i>
+                    Excluir
+                  </button>
+                </div>
+              </div>
+
+              <div class="question-item">
+                <div class="question-info" onclick="viewQuestion('FIS202')">
+                  <div class="question-name">Questão de Física Mecânica</div>
+                  <div class="question-code">Código: FIS202</div>
+                  <div class="question-meta">2022 • Física • Resposta: B</div>
+                </div>
+                <div class="question-actions">
+                  <button class="btn btn-primary btn-sm" onclick="editQuestion('FIS202')">
+                    <i class="ri-edit-line"></i>
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteQuestion('FIS202')">
+                    <i class="ri-delete-bin-line"></i>
+                    Excluir
+                  </button>
+                </div>
+              </div>
+
+              <div class="question-item">
+                <div class="question-info" onclick="viewQuestion('QUI303')">
+                  <div class="question-name">Questão de Química Orgânica</div>
+                  <div class="question-code">Código: QUI303</div>
+                  <div class="question-meta">2023 • Química • Resposta: C</div>
+                </div>
+                <div class="question-actions">
+                  <button class="btn btn-primary btn-sm" onclick="editQuestion('QUI303')">
+                    <i class="ri-edit-line"></i>
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteQuestion('QUI303')">
+                    <i class="ri-delete-bin-line"></i>
+                    Excluir
+                  </button>
+                </div>
+              </div>
+
+              <div class="question-item">
+                <div class="question-info" onclick="viewQuestion('BIO404')">
+                  <div class="question-name">Questão de Biologia Celular</div>
+                  <div class="question-code">Código: BIO404</div>
+                  <div class="question-meta">2022 • Biologia • Resposta: D</div>
+                </div>
+                <div class="question-actions">
+                  <button class="btn btn-primary btn-sm" onclick="editQuestion('BIO404')">
+                    <i class="ri-edit-line"></i>
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteQuestion('BIO404')">
+                    <i class="ri-delete-bin-line"></i>
+                    Excluir
+                  </button>
+                </div>
+              </div>
+
+              <div class="question-item">
+                <div class="question-info" onclick="viewQuestion('HIS505')">
+                  <div class="question-name">Questão de História do Brasil</div>
+                  <div class="question-code">Código: HIS505</div>
+                  <div class="question-meta">2023 • História • Resposta: E</div>
+                </div>
+                <div class="question-actions">
+                  <button class="btn btn-primary btn-sm" onclick="editQuestion('HIS505')">
+                    <i class="ri-edit-line"></i>
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteQuestion('HIS505')">
+                    <i class="ri-delete-bin-line"></i>
+                    Excluir
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="back-section">
+            <button class="btn btn-secondary" onclick="window.history.back()">
+              <i class="ri-arrow-left-line"></i>
+              Voltar
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Cadastrar/Editar Questão -->
+    <div class="modal-overlay" id="questionModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Nova Questão</h2>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="questionForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="idProva">ID da Prova *</label>
+                <select class="form-control" id="idProva" name="idProva" required>
+                  <option value="">Selecione o ID da Prova</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="numeroQuestao">Número da Questão *</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="numeroQuestao"
+                  name="numeroQuestao"
+                  min="1"
+                  placeholder="Ex: 15"
+                  required
+                />
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="materia">Matéria *</label>
+                <select class="form-control" id="materia" name="materia" required>
+                  <option value="">Selecione uma matéria</option>
+                  <option value="matematica">Matemática</option>
+                  <option value="fisica">Física</option>
+                  <option value="quimica">Química</option>
+                  <option value="biologia">Biologia</option>
+                  <option value="historia">História</option>
+                  <option value="geografia">Geografia</option>
+                  <option value="portugues">Português</option>
+                  <option value="literatura">Literatura</option>
+                  <option value="ingles">Inglês</option>
+                  <option value="espanhol">Espanhol</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="disciplina">Disciplina *</label>
+                <select class="form-control" id="disciplina" name="id_disciplina" required>
+                  <option value="">Selecione uma disciplina</option>
+                  <option value="1">Ciências Exatas</option>
+                  <option value="2">Ciências Humanas</option>
+                  <option value="3">Ciências Biológicas</option>
+                  <option value="4">Linguagens</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="enunciado">Enunciado da Questão *</label>
+              <textarea
+                class="form-control"
+                id="enunciado"
+                name="enunciado"
+                rows="4"
+                placeholder="Digite o enunciado completo da questão..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="alternatives-group">
+              <div class="alternatives-title">
+                <i class="ri-list-check"></i>
+                Alternativas
+              </div>
+
+              <div class="alternative-item">
+                <span class="alternative-label">A)</span>
+                <input
+                  type="text"
+                  class="form-control alternative-input"
+                  id="alternativaA"
+                  name="alternativaA"
+                  placeholder="Digite a alternativa A..."
+                  required
+                />
+              </div>
+
+              <div class="alternative-item">
+                <span class="alternative-label">B)</span>
+                <input
+                  type="text"
+                  class="form-control alternative-input"
+                  id="alternativaB"
+                  name="alternativaB"
+                  placeholder="Digite a alternativa B..."
+                  required
+                />
+              </div>
+
+              <div class="alternative-item">
+                <span class="alternative-label">C)</span>
+                <input
+                  type="text"
+                  class="form-control alternative-input"
+                  id="alternativaC"
+                  name="alternativaC"
+                  placeholder="Digite a alternativa C..."
+                  required
+                />
+              </div>
+
+              <div class="alternative-item">
+                <span class="alternative-label">D)</span>
+                <input
+                  type="text"
+                  class="form-control alternative-input"
+                  id="alternativaD"
+                  name="alternativaD"
+                  placeholder="Digite a alternativa D..."
+                  required
+                />
+              </div>
+
+              <div class="alternative-item">
+                <span class="alternative-label">E)</span>
+                <input
+                  type="text"
+                  class="form-control alternative-input"
+                  id="alternativaE"
+                  name="alternativaE"
+                  placeholder="Digite a alternativa E..."
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group correct-answer-group">
+              <label class="form-label">Resposta Correta *</label>
+              <div class="radio-group">
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="respostaA"
+                    name="respostaCerta"
+                    value="A"
+                    required
+                  />
+                  <label for="respostaA">A</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="respostaB"
+                    name="respostaCerta"
+                    value="B"
+                  />
+                  <label for="respostaB">B</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="respostaC"
+                    name="respostaCerta"
+                    value="C"
+                  />
+                  <label for="respostaC">C</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="respostaD"
+                    name="respostaCerta"
+                    value="D"
+                  />
+                  <label for="respostaD">D</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="respostaE"
+                    name="respostaCerta"
+                    value="E"
+                  />
+                  <label for="respostaE">E</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="imagem">Imagem da Questão (Opcional)</label>
+              <div class="file-input-container">
+                <input
+                  type="file"
+                  class="file-input"
+                  id="imagem"
+                  name="imagem"
+                  accept="image/*"
+                  onchange="previewImage(event)"
+                />
+                <label for="imagem" class="file-input-label">
+                  <i class="ri-upload-cloud-line"></i>
+                  Clique para selecionar uma imagem ou arraste aqui
+                </label>
+              </div>
+              <img id="imagePreview" class="image-preview" style="display: none" />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">
+            <i class="ri-close-line"></i>
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-success" onclick="saveQuestion()">
+            <i class="ri-save-line"></i>
+            <span id="saveButtonText">Salvar Questão</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="/adm/painel adm/gerenciar-questoes/assets-gerenciar-questoes/gerenciar-questoes.js" defer></script>
+
+
+  </body>
+</html>

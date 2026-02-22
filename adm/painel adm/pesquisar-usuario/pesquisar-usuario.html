@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesquisar Usuário - ComCurso</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+  <link rel="stylesheet" href="/adm/painel adm/pesquisar-usuario/assets-pesquisar-usuario/pesquisar-usuario.css" />
+  <script src="/adm/painel adm/pesquisar-usuario/assets-pesquisar-usuario/pesquisar-usuario.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar esquerdo -->
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/adm/painel adm/painel-adm.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+          </a>
+          
+          <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="nav__content">
+          <div class="nav__list">
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Menu</h3>
+
+              <a href="/adm/painel adm/disciplinas-cadastradas/disciplinas-cadastradas.html" class="nav__link">
+                <i class="ri-customer-service-2-line nav__icon"></i>
+                <span class="nav__name">Disciplina</span>
+              </a>
+
+              <a href="/adm/painel adm/gerenciar-questoes/gerenciar-questoes.html" class="nav__link">
+                <i class="ri-question-answer-line nav__icon"></i>
+                <span class="nav__name">Questão</span>
+              </a>
+
+              <a href="/adm/painel adm/estatisticas-desempenho/estatisticas-desempenho.html" class="nav__link">
+                <i class="ri-line-chart-line nav__icon"></i>
+                <span class="nav__name">Exibir estatísticas</span>
+              </a>
+
+              <a href="/adm/painel adm/materias/materias.html" class="nav__link">
+                <i class="ri-archive-line nav__icon"></i>
+                <span class="nav__name">Matéria</span>
+              </a>
+
+              <a href="/adm/painel adm/pesquisar-usuario/pesquisar-usuario.html" class="nav__link active">
+                <i class="ri-search-line nav__icon"></i>
+                <span class="nav__name">Pesquisar Usuário</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <a href="/homepage/index.html" class="nav__link nav__logout">
+                <i class="bx bx-log-out nav__icon"></i>
+                <span class="nav__name">Sair</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+      <!-- Vista de pesquisa -->
+      <div id="searchView">
+        <!-- Header c pesquisa -->
+        <div class="search-header">
+          <h1 class="search-title">Pesquisar Usuários</h1>
+          <p class="search-subtitle">Encontre e gerencie usuários do sistema</p>
+
+          <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Digite o nome do usuário..." />
+            <button id="searchButton" class="search-button">
+              <i class="ri-search-line"></i>
+              Pesquisar
+            </button>
+          </div>
+        </div>
+
+        <!-- Conteúdo com scroll -->
+        <div class="scrollable-content">
+          <div class="users-list" id="usuariosContainer">
+            <div class="user-card" data-name="joão silva" data-email="joao.silva@email.com" data-password="123456789"
+              data-birth="15/03/1990">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">João Silva</div>
+                <div class="user-email">joao.silva@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">15/03/1990</div>
+            </div>
+
+            <div class="user-card" data-name="maria santos" data-email="maria.santos@email.com"
+              data-password="987654321" data-birth="22/07/1985">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Maria Santos</div>
+                <div class="user-email">maria.santos@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">22/07/1985</div>
+            </div>
+
+            <div class="user-card" data-name="pedro oliveira" data-email="pedro.oliveira@email.com"
+              data-password="456789123" data-birth="10/11/1992">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Pedro Oliveira</div>
+                <div class="user-email">pedro.oliveira@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">10/11/1992</div>
+            </div>
+
+            <div class="user-card" data-name="ana costa" data-email="ana.costa@email.com" data-password="321654987"
+              data-birth="05/01/1988">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Ana Costa</div>
+                <div class="user-email">ana.costa@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">05/01/1988</div>
+            </div>
+
+            <div class="user-card" data-name="carlos pereira" data-email="carlos.pereira@email.com"
+              data-password="789123456" data-birth="18/09/1995">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Carlos Pereira</div>
+                <div class="user-email">carlos.pereira@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">18/09/1995</div>
+            </div>
+
+            <div class="user-card" data-name="lucia ferreira" data-email="lucia.ferreira@email.com"
+              data-password="654321789" data-birth="30/04/1987">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Lucia Ferreira</div>
+                <div class="user-email">lucia.ferreira@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">30/04/1987</div>
+            </div>
+
+            <div class="user-card" data-name="rafael lima" data-email="rafael.lima@email.com" data-password="147258369"
+              data-birth="12/12/1993">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Rafael Lima</div>
+                <div class="user-email">rafael.lima@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">12/12/1993</div>
+            </div>
+
+            <div class="user-card" data-name="fernanda alves" data-email="fernanda.alves@email.com"
+              data-password="963852741" data-birth="25/06/1991">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Fernanda Alves</div>
+                <div class="user-email">fernanda.alves@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">25/06/1991</div>
+            </div>
+
+            <div class="user-card" data-name="bruno rodrigues" data-email="bruno.rodrigues@email.com"
+              data-password="852963741" data-birth="25/09/1991">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Bruno Rodrigues</div>
+                <div class="user-email">bruno.rodrigues@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">25/09/1991</div>
+            </div>
+
+            <div class="user-card" data-name="camila sousa" data-email="camila.sousa@email.com"
+              data-password="741963852" data-birth="14/10/1994">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Camila Sousa</div>
+                <div class="user-email">camila.sousa@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">14/10/1994</div>
+            </div>
+
+            <div class="user-card" data-name="lucas mendes" data-email="lucas.mendes@email.com"
+              data-password="159357846" data-birth="03/08/1996">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Lucas Mendes</div>
+                <div class="user-email">lucas.mendes@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">03/08/1996</div>
+            </div>
+
+            <div class="user-card" data-name="patricia silva" data-email="patricia.silva@email.com"
+              data-password="753159852" data-birth="27/05/1984">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Patricia Silva</div>
+                <div class="user-email">patricia.silva@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">27/05/1984</div>
+            </div>
+
+            <div class="user-card" data-name="ricardo santos" data-email="ricardo.santos@email.com"
+              data-password="951753468" data-birth="19/11/1990">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Ricardo Santos</div>
+                <div class="user-email">ricardo.santos@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">19/11/1990</div>
+            </div>
+
+            <div class="user-card" data-name="julia costa" data-email="julia.costa@email.com" data-password="357951246"
+              data-birth="16/03/1992">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Julia Costa</div>
+                <div class="user-email">julia.costa@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">16/03/1992</div>
+            </div>
+
+            <div class="user-card" data-name="marcos oliveira" data-email="marcos.oliveira@email.com"
+              data-password="147258963" data-birth="12/07/1988">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Marcos Oliveira</div>
+                <div class="user-email">marcos.oliveira@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">12/07/1988</div>
+            </div>
+
+            <div class="user-card" data-name="beatriz lima" data-email="beatriz.lima@email.com"
+              data-password="369258147" data-birth="08/04/1995">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Beatriz Lima</div>
+                <div class="user-email">beatriz.lima@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">08/04/1995</div>
+            </div>
+
+            <div class="user-card" data-name="rodrigo alves" data-email="rodrigo.alves@email.com"
+              data-password="852963741" data-birth="25/09/1991">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Rodrigo Alves</div>
+                <div class="user-email">rodrigo.alves@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">25/09/1991</div>
+            </div>
+
+            <div class="user-card" data-name="claudia ferreira" data-email="claudia.ferreira@email.com"
+              data-password="741852963" data-birth="14/12/1987">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Claudia Ferreira</div>
+                <div class="user-email">claudia.ferreira@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">14/12/1987</div>
+            </div>
+
+            <div class="user-card" data-name="gustavo pereira" data-email="gustavo.pereira@email.com"
+              data-password="159753486" data-birth="30/06/1993">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Gustavo Pereira</div>
+                <div class="user-email">gustavo.pereira@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">30/06/1993</div>
+            </div>
+
+            <div class="user-card" data-name="amanda santos" data-email="amanda.santos@email.com"
+              data-password="987321654" data-birth="17/01/1989">
+              <div class="user-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Amanda Santos</div>
+                <div class="user-email">amanda.santos@email.com</div>
+              </div>
+              <div class="user-role">
+                <i class="ri-user-line"></i>
+                Usuário
+              </div>
+              <div class="user-birth">17/01/1989</div>
+            </div>
+          </div>
+
+          <!-- Mensagem quando não há resultados -->
+          <div class="no-results" id="noResults">
+            <i class="ri-user-unfollow-line"></i>
+            <h3>Nenhum usuário encontrado</h3>
+            <p>Tente buscar com outros termos</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista do perfil do usuário -->
+      <div class="profile-view" id="profileView">
+        <div class="profile-content">
+          <div class="profile-header">
+            <button class="back-button" id="backButton">
+              <i class="ri-arrow-left-line"></i>
+              Voltar
+            </button>
+            <div class="avatar">
+              <i class="ri-user-line"></i>
+            </div>
+            <h2 class="profile-name" id="profileName">Nome do Usuário</h2>
+            <div class="profile-role">
+              <i class="ri-user-line"></i>
+              Usuário do Sistema
+            </div>
+          </div>
+
+          <div class="profile-body">
+            <div class="fields-grid">
+              <div class="field-group">
+                <label class="field-label">Nome Completo</label>
+                <div class="field-value" id="profileFullName">João Silva</div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Email</label>
+                <div class="field-value" id="profileEmail">joao.silva@email.com</div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Data de Nascimento</label>
+                <div class="field-value" id="profileBirth">15/03/1990</div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Senha</label>
+                <div class="field-value password" id="profilePassword">••••••••••</div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Status da Conta</label>
+                <div class="field-value">
+                  <i class="ri-checkbox-circle-line" style="color: #22c55e; margin-right: 8px;"></i>
+                  Ativo
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Data de Cadastro</label>
+                <div class="field-value">01/01/2024</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-secondary">
+                <i class="ri-edit-line"></i>
+                Editar Usuário
+              </button>
+              <button class="btn btn-danger" id="deleteUserBtn">
+                <i class="ri-delete-bin-line"></i>
+                Excluir Usuário
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de confirmação -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i class="ri-error-warning-line"></i>
+      </div>
+      <h3 class="modal-title">Confirmar Exclusão</h3>
+      <p class="modal-text">Tem certeza de que deseja excluir este usuário? Esta ação não pode ser desfeita.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelDelete">Cancelar</button>
+        <button class="btn btn-danger" id="confirmDelete">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

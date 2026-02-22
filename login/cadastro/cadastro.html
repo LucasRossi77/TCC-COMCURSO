@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>comCurso | Cadastro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="./assets-cadastro/cadastro.css">
+
+</head>
+
+<body>
+  <div class="container">
+    <div class="image-section">
+      <div class="carousel-container">
+        <div class="carousel-slide slide1 active">
+          <div class="slide-content">
+          </div>
+        </div>
+
+        <div class="carousel-slide slide2">
+          <div class="slide-content">
+          </div>
+        </div>
+
+        <div class="carousel-slide slide3">
+          <div class="slide-content">
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-indicators">
+        <div class="indicator active" onclick="goToSlide(0)"></div>
+        <div class="indicator" onclick="goToSlide(1)"></div>
+        <div class="indicator" onclick="goToSlide(2)"></div>
+      </div>
+    </div>
+
+    <div class="login-section">
+      <div class="login-header">
+        <h1 class="login-title">Crie sua conta</h1>
+        <p class="login-subtitle">Já tem uma conta? <a href="../login/login.html">Fazer Login</a></p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="Nome completo" required>
+        </div>
+
+        <div class="dt-nascimento">
+          <input type="date" name="birthdate" id="birthdate" required>
+        </div>
+
+        <div class="form-group">
+          <input type="email" class="form-input" placeholder="Email" required>
+        </div>
+
+        <div class="form-group password-input">
+          <input type="password" id="password" class="form-input" placeholder="Coloque sua senha" required>
+          <button type="button" class="password-toggle" onclick="togglePassword('password')">👁</button>
+        </div>
+
+        <div class="form-group password-input">
+          <input type="password" id="confirmPassword" class="form-input" placeholder="Confirme sua senha" required>
+          <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">👁</button>
+          <div class="error-message" id="passwordError">As senhas não coincidem</div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">Eu concordo com os <a href="#">Termos & Condições</a></label>
+        </div>
+
+        <button type="submit" class="login-btn">Criar Conta</button>
+      </form>
+    </div>
+  </div>
+
+<script src="/login/cadastro/assets-cadastro/cadastro.js"></script>
+</body>
+
+</html>

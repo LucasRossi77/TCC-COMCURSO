@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado - ComCurso</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/painel usuario/simulado/assets-simulado/styles-sugestao.css" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Navigation Sidebar -->
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/painel usuario/painel-usuario.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+          </a>
+          
+          <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="nav__content">
+          <div class="nav__list">
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Profile</h3>
+              <a href="/painel usuario/perfil/perfil.html" class="nav__link">
+                <i class="bx bx-user nav__icon"></i>
+                <span class="nav__name">Perfil</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Menu</h3>
+
+              <a href="/painel usuario/painel questões/questoes.html" class="nav__link">
+                <i class="bx bx-compass nav__icon"></i>
+                <span class="nav__name">Questões</span>
+              </a>
+
+              <a href="/painel usuario/estatisticas/estatisticas.html" class="nav__link">
+                <i class="bx ri-line-chart-line nav__icon"></i>
+                <span class="nav__name">Estatísticas</span>
+              </a>
+
+              <a href="/painel usuario/simulado/simulado.html" class="nav__link active">
+                <i class="ri-calendar-todo-line nav__icon"></i>
+                <span class="nav__name">Simulado</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <a href="/homepage/index.html" class="nav__link nav__logout">
+                <i class="bx bx-log-out nav__icon"></i>
+                <span class="nav__name">Sair</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="simulado-container">
+        <!-- Header do Simulado -->
+        <div class="simulado-header">
+          <div class="simulado-badge">
+            <i class="fas fa-star"></i>
+            Preparação ETEC
+          </div>
+          <h1 class="simulado-title">Simulado ETEC</h1>
+          <p class="simulado-subtitle">
+            Prepare-se com confiança para o vestibulinho da ETEC com nosso simulado completo e autêntico
+          </p>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div class="simulado-content">
+          <!-- Descrição -->
+          <div class="content-section">
+            <h2 class="section-title">
+              <i class="fas fa-info-circle"></i>
+              Sobre o Simulado
+            </h2>
+            <p class="description-text">
+              Nosso simulado foi desenvolvido especialmente para quem está se preparando para o vestibulinho da ETEC.
+              Ele conta com 50 questões retiradas de provas antigas da ETEC, cuidadosamente selecionadas para oferecer
+              uma experiência autêntica e completa de preparação.
+            </p>
+          </div>
+
+          <div class="content-section">
+            <h2 class="section-title">
+              <i class="fas fa-rocket"></i>
+              Características
+            </h2>
+            <div class="features-grid">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h3 class="feature-title">Questões Autênticas</h3>
+                <p class="feature-description">
+                  Baseado em provas reais da ETEC dos últimos anos, garantindo uma preparação eficaz e direcionada
+                </p>
+              </div>
+
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title">Análise Detalhada</h3>
+                <p class="feature-description">
+                  Identifique pontos fortes e áreas para melhorar com relatórios completos de desempenho
+                </p>
+              </div>
+
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="feature-title">Tempo Real</h3>
+                <p class="feature-description">
+                  Simule as condições reais da prova com cronômetro e ambiente controlado
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estatísticas -->
+          <div class="content-section">
+            <div class="stats-section">
+              <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                Informações do Simulado
+              </h2>
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <span class="stat-number">50</span>
+                  <span class="stat-label">Questões</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number">4h</span>
+                  <span class="stat-label">Duração</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number">100%</span>
+                  <span class="stat-label">Gratuito</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number">Real</span>
+                  <span class="stat-label">Experiência</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefícios -->
+          <div class="content-section">
+            <div class="benefits-section">
+              <h2 class="section-title">
+                <i class="fas fa-check-circle"></i>
+                Benefícios
+              </h2>
+              <ul class="benefits-list">
+                <li class="benefit-item">
+                  <div class="benefit-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span class="benefit-text">Preparação completa com questões de provas anteriores</span>
+                </li>
+                <li class="benefit-item">
+                  <div class="benefit-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span class="benefit-text">Relatório detalhado de performance por área</span>
+                </li>
+                <li class="benefit-item">
+                  <div class="benefit-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span class="benefit-text">Interface intuitiva e experiência otimizada</span>
+                </li>
+                <li class="benefit-item">
+                  <div class="benefit-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span class="benefit-text">Acesso ilimitado e completamente gratuito</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cta-section">
+            <p class="cta-text">
+              Essa é uma ferramenta prática, gratuita e eficaz para você ganhar confiança e melhorar seu desempenho na
+              hora da prova!
+            </p>
+            <a href="./simulado-prova/simulado-prova.html" class="btn-start">
+              <i class="fas fa-play"></i>
+              Começar Simulado
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile navigation functionality
+      const navToggle = document.getElementById('nav-toggle');
+      const navbar = document.getElementById('navbar');
+      const navOverlay = document.getElementById('nav-overlay');
+
+      // Check if elements exist before adding event listeners
+      if (navToggle && navbar && navOverlay) {
+        function toggleNav() {
+          navbar.classList.toggle('nav-expanded');
+          navToggle.classList.toggle('active');
+          navOverlay.classList.toggle('active');
+        }
+
+        // Toggle navigation
+        navToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleNav();
+        });
+
+        // Close navigation when clicking overlay
+        navOverlay.addEventListener('click', function() {
+          navbar.classList.remove('nav-expanded');
+          navToggle.classList.remove('active');
+          navOverlay.classList.remove('active');
+        });
+
+        // Close navigation when clicking a link (mobile)
+        document.querySelectorAll('.nav__link').forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+              navbar.classList.remove('nav-expanded');
+              navToggle.classList.remove('active');
+              navOverlay.classList.remove('active');
+            }
+          });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            navbar.classList.remove('nav-expanded');
+            navToggle.classList.remove('active');
+            navOverlay.classList.remove('active');
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

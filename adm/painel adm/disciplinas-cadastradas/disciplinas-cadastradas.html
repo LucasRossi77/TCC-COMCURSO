@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultar Disciplinas - ComCurso</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+  <link rel="stylesheet" href="./assets-disciplinas-cadastradas/disciplinas-cadastradas.css">
+  <script src="./assets-disciplinas-cadastradas/disciplinas-cadastradas.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav" id="navbar">
+      <nav class="nav__container">
+        <!-- Mobile Header -->
+        <div class="nav__header">
+          <a href="/adm/painel adm/painel-adm.html" class="nav__logo">
+            <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+            <img src="/adm/painel adm/assets-painel-adm/img/Imagem_do_WhatsApp_de_2025-09-24_à_s__22.23.17_ccd9dc78-removebg-preview.png" alt="ComCurso Logo Urso" class="nav__logo-urso">
+          </a>
+          
+          <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="nav__content">
+          <div class="nav__list">
+            <div class="nav__items">
+              <h3 class="nav__subtitle">Menu</h3>
+
+              <a href="/adm/painel adm/disciplinas-cadastradas/disciplinas-cadastradas.html" class="nav__link active">
+                <i class="ri-customer-service-2-line nav__icon"></i>
+                <span class="nav__name">Disciplina</span>
+              </a>
+
+              <a href="/adm/painel adm/gerenciar-questoes/gerenciar-questoes.html" class="nav__link">
+                <i class="ri-question-answer-line nav__icon"></i>
+                <span class="nav__name">Questão</span>
+              </a>
+
+              <a href="/adm/painel adm/estatisticas-desempenho/estatisticas-desempenho.html" class="nav__link">
+                <i class="ri-line-chart-line nav__icon"></i>
+                <span class="nav__name">Exibir estatísticas</span>
+              </a>
+
+              <a href="/adm/painel adm/materias/materias.html" class="nav__link">
+                <i class="ri-archive-line nav__icon"></i>
+                <span class="nav__name">Matéria</span>
+              </a>
+
+              <a href="/adm/painel adm/pesquisar-usuario/pesquisar-usuario.html" class="nav__link">
+                <i class="ri-search-line nav__icon"></i>
+                <span class="nav__name">Pesquisar Usuário</span>
+              </a>
+            </div>
+
+            <div class="nav__items">
+              <a href="/homepage/index.html" class="nav__link nav__logout">
+                <i class="bx bx-log-out nav__icon"></i>
+                <span class="nav__name">Sair</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+      <div class="consulta-container">
+        <h3>Disciplinas Cadastradas</h3>
+
+        <!-- Barra de pesquisa e botão de nova disciplina -->
+        <div class="header-actions">
+          <div class="search-container">
+            <i class="ri-search-line search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar disciplinas...">
+          </div>
+          <button class="btn-nova-disciplina" onclick="abrirModalNovaDisciplina()">
+            <i class="ri-add-line" style="margin-right: 0.5rem;"></i>
+            Nova Disciplina
+          </button>
+        </div>
+
+        <!-- Lista de disciplinas -->
+        <div class="lista-disciplinas" id="listaDisciplinas">
+          <div class="disciplina-item" data-id="1">
+            <div class="disciplina-info">
+              <i class="ri-book-open-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Física</span>
+                <div class="disciplina-descricao">Estudo das leis naturais e fenômenos físicos</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(1)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(1)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="2">
+            <div class="disciplina-info">
+              <i class="ri-flask-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Química</span>
+                <div class="disciplina-descricao">Ciência que estuda a matéria e suas transformações</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(2)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(2)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="3">
+            <div class="disciplina-info">
+              <i class="ri-leaf-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Biologia</span>
+                <div class="disciplina-descricao">Estudo da vida e dos seres vivos</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-inativo">Inativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(3)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(3)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="4">
+            <div class="disciplina-info">
+              <i class="ri-time-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">História</span>
+                <div class="disciplina-descricao">Estudo do passado da humanidade</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(4)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(4)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="5">
+            <div class="disciplina-info">
+              <i class="ri-calculator-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Matemática</span>
+                <div class="disciplina-descricao">Estudo dos números, formas e padrões</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(5)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(5)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="6">
+            <div class="disciplina-info">
+              <i class="ri-book-2-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Português</span>
+                <div class="disciplina-descricao">Estudo da língua portuguesa e literatura</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(6)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(6)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="7">
+            <div class="disciplina-info">
+              <i class="ri-earth-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Geografia</span>
+                <div class="disciplina-descricao">Estudo do espaço terrestre e suas características</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-inativo">Inativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(7)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(7)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="8">
+            <div class="disciplina-info">
+              <i class="ri-global-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Inglês</span>
+                <div class="disciplina-descricao">Ensino da língua inglesa</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(8)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(8)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="9">
+            <div class="disciplina-info">
+              <i class="ri-run-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Educação Física</span>
+                <div class="disciplina-descricao">Desenvolvimento físico e motor</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-ativo">Ativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(9)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(9)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="disciplina-item" data-id="10">
+            <div class="disciplina-info">
+              <i class="ri-palette-line disciplina-icon"></i>
+              <div>
+                <span class="disciplina-nome">Arte</span>
+                <div class="disciplina-descricao">Expressão artística e criatividade</div>
+              </div>
+            </div>
+            <span class="disciplina-status status-inativo">Inativo</span>
+            <div class="disciplina-actions">
+              <button class="btn-action btn-editar" onclick="abrirModalEditarDisciplina(10)" title="Editar">
+                <i class="ri-edit-line"></i>
+              </button>
+              <button class="btn-action btn-remover" onclick="abrirModalRemoverDisciplina(10)" title="Remover">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="botoes">
+          <button onclick="window.history.back()" class="btn">
+            <i class="ri-arrow-left-line" style="margin-right: 0.5rem;"></i>
+            Voltar
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Nova Disciplina -->
+  <div id="modalNovaDisciplina" class="modal">
+    <div class="modal-content">
+      <h2>Nova Disciplina</h2>
+      <form id="formNovaDisciplina">
+        <div class="form-group">
+          <label for="novaNome">Nome da Disciplina</label>
+          <input type="text" id="novaNome" name="nome" required>
+        </div>
+        <div class="form-group">
+          <label for="novaDescricao">Descrição</label>
+          <textarea id="novaDescricao" name="descricao" placeholder="Descreva brevemente a disciplina..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-success">
+            <i class="ri-save-line" style="margin-right: 0.5rem;"></i>
+            Salvar
+          </button>
+          <button type="button" class="btn-secondary" onclick="fecharModal('modalNovaDisciplina')">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Editar Disciplina -->
+  <div id="modalEditarDisciplina" class="modal">
+    <div class="modal-content">
+      <h2>Editar Disciplina</h2>
+      <form id="formEditarDisciplina">
+        <div class="form-group">
+          <label for="editarId">ID</label>
+          <input type="text" id="editarId" name="id" readonly style="background-color: #f8f9fa;">
+        </div>
+        <div class="form-group">
+          <label for="editarNome">Nome da Disciplina</label>
+          <input type="text" id="editarNome" name="nome" required>
+        </div>
+        <div class="form-group">
+          <label for="editarDescricao">Descrição</label>
+          <textarea id="editarDescricao" name="descricao" placeholder="Descreva brevemente a disciplina..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editarStatus">Status</label>
+          <select id="editarStatus" name="status" required>
+            <option value="ativo">Ativo</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">
+            <i class="ri-save-line" style="margin-right: 0.5rem;"></i>
+            Salvar Alterações
+          </button>
+          <button type="button" class="btn-secondary" onclick="fecharModal('modalEditarDisciplina')">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Remover Disciplina -->
+  <div id="modalRemoverDisciplina" class="modal">
+    <div class="modal-content">
+      <h2>Remover Disciplina</h2>
+      <div class="confirm-text">
+        <p>Você tem certeza que deseja remover a disciplina <strong id="nomeRemover"></strong>?</p>
+        <p style="color: #dc3545; margin-top: 1rem;">Esta ação não pode ser desfeita.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-danger" onclick="confirmarRemocao()">
+          <i class="ri-delete-bin-line" style="margin-right: 0.5rem;"></i>
+          Remover
+        </button>
+        <button class="btn-secondary" onclick="fecharModal('modalRemoverDisciplina')">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

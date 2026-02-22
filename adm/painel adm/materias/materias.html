@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consultar Matérias Cadastradas - ComCurso</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <link rel="stylesheet" href="/adm/painel adm/materias/assets-materias/materias.css" />
+    <script src="/adm/painel adm/materias/assets-materias/materia.js" defer></script>
+  </head>
+
+  <body>
+      <div class="container">
+      <div class="nav" id="navbar">
+        <nav class="nav__container">
+          <!-- Mobile Header -->
+          <div class="nav__header">
+            <a href="/adm/painel adm/painel-adm.html" class="nav__logo">
+              <img src="/homepage/assets-homepage/img/logo.png" alt="ComCurso Logo" class="nav__logo-img">
+              <img src="/adm/painel adm/assets-painel-adm/img/Imagem_do_WhatsApp_de_2025-09-24_à_s__22.23.17_ccd9dc78-removebg-preview.png" alt="ComCurso Logo Urso" class="nav__logo-urso">
+            </a>
+            
+            <button class="nav__toggle" id="nav-toggle" aria-label="nav-toggle">
+              <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Menu Content -->
+          <div class="nav__content">
+            <div class="nav__list">
+              <div class="nav__items">
+                <h3 class="nav__subtitle">Menu</h3>
+
+                <a href="/adm/painel adm/disciplinas-cadastradas/disciplinas-cadastradas.html" class="nav__link">
+                  <i class="ri-customer-service-2-line nav__icon"></i>
+                  <span class="nav__name">Disciplina</span>
+                </a>
+
+                <a href="/adm/painel adm/gerenciar-questoes/gerenciar-questoes.html" class="nav__link">
+                  <i class="ri-question-answer-line nav__icon"></i>
+                  <span class="nav__name">Questão</span>
+                </a>
+
+                <a href="/adm/painel adm/estatisticas-desempenho/estatisticas-desempenho.html" class="nav__link">
+                  <i class="ri-line-chart-line nav__icon"></i>
+                  <span class="nav__name">Exibir estatísticas</span>
+                </a>
+
+                <a href="/adm/painel adm/materias/materias.html" class="nav__link active">
+                  <i class="ri-archive-line nav__icon"></i>
+                  <span class="nav__name">Matéria</span>
+                </a>
+
+                <a href="/adm/painel adm/pesquisar-usuario/pesquisar-usuario.html" class="nav__link">
+                  <i class="ri-search-line nav__icon"></i>
+                  <span class="nav__name">Pesquisar Usuário</span>
+                </a>
+              </div>
+
+              <div class="nav__items">
+                <a href="/homepage/index.html" class="nav__link nav__logout">
+                  <i class="bx bx-log-out nav__icon"></i>
+                  <span class="nav__name">Sair</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="nav-overlay"></div>
+
+      <!-- Conteúdo principal -->
+      <main class="main-content">
+        <div class="imagem-principal">
+          <div class="consulta-container">
+            <h3>Matérias</h3>
+
+            <!-- Pesquisa de matérias -->
+            <div class="pesquisa-container">
+              <div class="busca">
+                <input type="text" placeholder="Digite o nome da matéria" id="input-pesquisa"
+                  oninput="pesquisarMaterias()" />
+                <button class="btn" onclick="pesquisarMaterias()">Pesquisar</button>
+                <button class="btn-nova-materia" onclick="abrirModalNovaMateria()">
+                  <i class="fas fa-plus"></i>
+                  Nova Matéria
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista de todas as matérias -->
+            <div class="materias-container" id="materias-container">
+              <div class="lista-materias" id="lista-materias">
+                <!-- As matérias serão inseridas aqui  -->
+              </div>
+            </div>
+
+            <div class="voltar">
+              <button onclick="window.history.back()">
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Nova/Editar Matéria -->
+    <div id="modal-materia" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+        <div class="modal-header">
+          <h2 id="modal-titulo">Nova Matéria</h2>
+        </div>
+        <form id="form-materia">
+          <div class="form-group">
+            <label for="nome-materia">Nome da Matéria:</label>
+            <input type="text" id="nome-materia" required>
+          </div>
+          <div class="form-group">
+            <label for="disciplina-materia">Disciplina:</label>
+            <select id="disciplina-materia" required>
+              <option value="">Selecione uma disciplina</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Português">Português</option>
+              <option value="Física">Física</option>
+              <option value="Química">Química</option>
+              <option value="Biologia">Biologia</option>
+              <option value="História">História</option>
+              <option value="Geografia">Geografia</option>
+              <option value="Literatura">Literatura</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="descricao-materia">Descrição:</label>
+            <textarea id="descricao-materia" placeholder="Digite uma breve descrição da matéria" required></textarea>
+          </div>
+          <div class="form-group" id="status-container">
+            <label>Status:</label>
+            <div class="toggle-container">
+              <label class="toggle-switch">
+                <input type="checkbox" id="ativo-materia">
+                <span class="slider"></span>
+              </label>
+              <span class="toggle-label" id="toggle-label">Inativo</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-modal btn-cancelar" onclick="fecharModal()">Cancelar</button>
+            <button type="submit" class="btn-modal btn-salvar">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </body>
+</html>

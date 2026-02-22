@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>comCurso | Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+    crossorigin="anonymous" referreferrer="no-referrer" />
+
+  <link rel="stylesheet" href="./assets-login/login.css">
+  
+  
+
+<body>
+  <div class="container">
+    <div class="image-section">
+      <div class="carousel-container">
+        <div class="carousel-slide slide1 active">
+          <div class="slide-content">
+          </div>
+        </div>
+
+        <div class="carousel-slide slide2">
+          <div class="slide-content">
+          </div>
+        </div>
+
+        <div class="carousel-slide slide3">
+          <div class="slide-content">
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-indicators">
+        <div class="indicator active" onclick="goToSlide(0)"></div>
+        <div class="indicator" onclick="goToSlide(1)"></div>
+        <div class="indicator" onclick="goToSlide(2)"></div>
+      </div>
+    </div>
+
+    <div class="login-section">
+      <div class="login-header">
+        <h1 class="login-title">Faça login em sua conta</h1>
+        <p class="login-subtitle">Não tem uma conta? <a href="../cadastro/cadastro.html">Cadastre-se</a></p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <input type="email" name="email" class="form-input" placeholder="Email" required>
+        </div>
+
+        <div class="form-group password-input">
+          <input type="password" id="password" name="password" class="form-input" placeholder="Senha" required>
+          <button type="button" class="password-toggle" onclick="togglePassword()">👁</button>
+        </div>
+
+        <div class="form-group recuperar-senha">
+          <a href="/login/recuperar/recuperar-senha/recuperar senha.html">
+            <p class="esqueci-senha">Esqueci a senha</p>
+          </a>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/login/login/assets-login/login.js"></script>
+</head>
+
+</body>
+
+</html>

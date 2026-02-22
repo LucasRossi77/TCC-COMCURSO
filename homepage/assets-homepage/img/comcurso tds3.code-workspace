@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../../painel adm (1)/painel adm"
+		},
+		{
+			"path": "../../../../login/login"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "painel adm"
+	}
+}
